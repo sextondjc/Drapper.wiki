@@ -98,7 +98,7 @@ var countryCode = "ZA";
 return await _commander.QueryAsync<Country>(new { countryCode }, type:typeof(CurrencyRepository)).SingleOrDefault();
 
 // return a list of countries based on a condition in your SQL, 
-// e.g. select * from [CountryTable] where [Language] > @fxRate;
-var fxRate = 1.0;
-return await _commander.QueryAsync<Currency>(new { fxRate }, type:typeof(CurrencyRepository));
+// e.g. select * from [CountryTable] where [Language] > @language;
+var language = "English";
+return await _commander.QueryAsync<Country>(new { @language }, type:typeof(CountryRepository));
 ```
